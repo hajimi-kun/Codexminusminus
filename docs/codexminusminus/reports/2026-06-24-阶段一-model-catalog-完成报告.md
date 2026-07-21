@@ -8,7 +8,7 @@
 
 ## 一、计划回顾
 
-阶段一原型的核心任务（见 `docs/plans/2026-06-23-阶段一-model-catalog-原型.md`）：
+阶段一原型的核心任务（见 `docs/codexminusminus/plans/2026-06-23-阶段一-model-catalog-原型.md`）：
 
 1. 实现 `model_list` 后缀解析器（`deepseek-v4-pro[1M]` → slug + context_window）。
 2. 实现条目收集与 catalog JSON 构建。
@@ -28,7 +28,7 @@
 | 3. apply 接入 3 个入口 | ✅ 完成 | `relay_config.rs` 三处接入 |
 | 4. 兼容性与回归测试 | ✅ 完成 | `tests/model_suffix.rs` 9 个、`tests/relay_config.rs` 3 个新增 |
 | 5. 手工验证 example | ✅ 完成 | `crates/codex-plus-core/examples/generate_model_catalog.rs` |
-| 6. 实跑验证 A/B | ✅ 完成 | 结论写入 `docs/research/01-调研结果.md` 第九节 |
+| 6. 实跑验证 A/B | ✅ 完成 | 结论写入 `docs/codexminusminus/research/01-调研结果.md` 第九节 |
 
 ---
 

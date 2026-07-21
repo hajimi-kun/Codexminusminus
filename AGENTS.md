@@ -51,6 +51,11 @@
 - 断言读 config.toml 文本，如 `assert!(config.contains("model_catalog_json"))`
 - 改行为要同步改/加对应测试
 
+## 二开策略（相对上游）
+
+- **无广告**：不恢复 `ads` 模块、`/ads` 路由、Ad-List 拉取、注入菜单「推荐内容/赞赏」、Manager「推荐内容」页与 README 赞助区。详见 `docs/codexminusminus/reports/2026-07-21-完全移除广告与赞助内容.md`。
+- 与上游 rebase 时若出现广告相关冲突，优先保留本 fork 无广告语义。
+
 ## 与上游同步
 
 - `upstream` = https://github.com/BigPizzaV3/CodexPlusPlus.git

@@ -8,7 +8,7 @@
 
 **技术栈：** Rust + toml_edit + serde_json + tempfile（测试）。不引入新依赖（regex 不在依赖里，后缀解析手写）。
 
-**设计依据：** `docs/specs/2026-06-23-model-catalog-prototype-design.md`、`docs/research/01-调研结果.md`、issue #1171 / #931。
+**设计依据：** `docs/codexminusminus/specs/2026-06-23-model-catalog-prototype-design.md`、`docs/codexminusminus/research/01-调研结果.md`、issue #1171 / #931。
 
 **验证锚点：** `codex debug models`（不带 `--bundled` 时读取 live config 含 `model_catalog_json`；可用 `-c key=value` 内联覆盖不污染 `~/.codex/config.toml`）输出模型 catalog JSON，其中 `context_window` 字段即观测目标。
 
@@ -280,7 +280,7 @@ pub fn collect_catalog_entries(model_list: &str, current_model: &str) -> Vec<Mod
 }
 
 /// 构建 codex model_catalog_json 内容。条目字段对齐 cc-switch 覆盖集与 codex
-/// 内置目录必要字段（见 docs/research/01-调研结果.md 第五节）。
+/// 内置目录必要字段（见 docs/codexminusminus/research/01-调研结果.md 第五节）。
 /// 无后缀条目用 fallback_window；fallback 也无时回落 272000（codex 默认）。
 /// auto_compact_token_limit 留 null：codex 内置模型即 null（按比例算，调研第六节）。
 pub fn build_model_catalog_json(
@@ -757,7 +757,7 @@ codex debug models \
 - 若显示 272000 或不含该模型 → catalog 未被读取。排查：
   - 路径：Mac 绝对路径 `/tmp/...` 是否被 codex 接受（#931 转义结论是 Windows 的，Mac 待验证）
   - 字段名：试改用相对路径，或检查 codex 0.128.0 是否需 `effective_context_window_percent`
-- 记录结论到 `docs/research/01-调研结果.md` 第八节。
+- 记录结论到 `docs/codexminusminus/research/01-调研结果.md` 第八节。
 
 - [ ] **步骤 2：B 对拍——原型产物实跑 codex**
 
@@ -783,7 +783,7 @@ codex debug models \
 
 - [ ] **步骤 3：必验项核对**
 
-对照 `docs/specs/2026-06-23-model-catalog-prototype-design.md` 第五节逐项记录：
+对照 `docs/codexminusminus/specs/2026-06-23-model-catalog-prototype-design.md` 第五节逐项记录：
 
 1. **Mac 路径**：`-c model_catalog_json="/tmp/..."`（绝对路径）是否生效；若生效，原型用相对路径 `model-catalogs/<id>.json` 须额外验证（codex 相对 `~/.codex/` 解析）
 2. **字段名**：`context_window` + `max_context_window` 是否让 codex 报 1M
@@ -792,10 +792,10 @@ codex debug models \
 
 - [ ] **步骤 4：记录验证结论并 Commit**
 
-将 A/B 验证结论写入 `docs/research/01-调研结果.md` 第八节（Mac 路径格式、字段生效情况、auto_compact 行为、单模型副作用是否解决）。
+将 A/B 验证结论写入 `docs/codexminusminus/research/01-调研结果.md` 第八节（Mac 路径格式、字段生效情况、auto_compact 行为、单模型副作用是否解决）。
 
 ```bash
-git add docs/research/01-调研结果.md
+git add docs/codexminusminus/research/01-调研结果.md
 git commit -m "docs(research): 补充阶段一 A/B 实跑验证结论（Mac 路径/字段/auto_compact/副作用）"
 ```
 

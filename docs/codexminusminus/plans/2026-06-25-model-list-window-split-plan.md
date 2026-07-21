@@ -901,7 +901,7 @@ git commit -m "docs: 更新模型列表与窗口分离的使用说明"
 
 ## 执行交接
 
-**计划已完成并保存到 `docs/plans/2026-06-25-model-list-window-split-plan.md`。两种执行方式：**
+**计划已完成并保存到 `docs/codexminusminus/plans/2026-06-25-model-list-window-split-plan.md`。两种执行方式：**
 
 **1. 子代理驱动（推荐）** - 每个任务调度一个新的子代理，任务间进行审查，快速迭代
 
